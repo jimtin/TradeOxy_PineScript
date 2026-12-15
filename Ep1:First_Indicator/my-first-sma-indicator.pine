@@ -1,6 +1,6 @@
 // Part of TradeOxy Episode 1: "Pine Script for Beginners: Build Your First TradingView Indicator" by AppnologyJames
 // Article URL: https://appnologyjames.medium.com/build-your-first-tradingview-indicator-pinescript-for-beginners-b40137a908db
-// Main GitHub repo: https://github.com/jimtin/TradeOxy_PineScript
+// Main GitHub repo: https://github.com/jimtin/how_to_build_your_own_pinescript_indicator_on_trading_view
 
 //@version=6
 indicator("My First SMA Indicator", overlay = true)
