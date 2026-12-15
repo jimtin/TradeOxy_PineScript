@@ -1,4 +1,4 @@
-# TradeOxy Pine Script
+# How to Build Your Own TradingView Indicators in PineScript
 
 ## Episode 1 — Build your first TradingView indicator
 
