@@ -1,0 +1,53 @@
+// How to Build Your Own TradingView Indicators in PineScript
+// Episode 2 — "Make your TradingView chart (more) useful" by AppnologyJames
+// Article URL: https://appnologyjames.medium.com/make-your-tradingview-chart-more-useful-visuals-with-pine-script-226b5da3b0c1
+// Main GitHub repo: https://github.com/jimtin/how_to_build_your_own_pinescript_indicator_on_trading_view
+
+//@version=6
+indicator("My First SMA Indicator", overlay = true)
+
+// Define the two input values
+length1 = input.int(9, "SMA 1 (Orange)", minval=1, maxval=500)
+length2 = input.int(25, "SMA 2 (Blue)", minval=1, maxval=500)
+
+// Define the visual settings
+showCrossovers = input.bool(true, "Show Crossovers")
+arrowSpacing = input.float(0.5, "Arrow Spacing", minval=0.1, step=0.1)
+
+// Calculate both simple moving averages of the closing price
+sma1 = ta.sma(close, length1)
+sma2 = ta.sma(close, length2)
+
+// Plot the two SMAs
+plot(sma1, title = "SMA 1", color = color.orange, linewidth = 2)
+plot(sma2, title = "SMA 2", color = color.blue, linewidth = 2)
+
+// Detect when the two SMAs cross
+bullishCross = ta.crossover(sma1, sma2) and barstate.isconfirmed
+bearishCross = ta.crossunder(sma1, sma2) and barstate.isconfirmed
+
+// Calculate the distance between the arrows and the candles
+atrValue = nz(ta.atr(14), high - low)
+arrowDistance = atrValue * arrowSpacing
+
+// Calculate the position of each arrow
+bullishPosition = math.min(low, sma1, sma2) - arrowDistance
+bearishPosition = math.max(high, sma1, sma2) + arrowDistance
+
+// Plot the bullish crossover
+plotchar(showCrossovers and bullishCross ? bullishPosition : na,
+     title = "Bullish Crossover",
+     char = "⬆",
+     location = location.absolute,
+     color = #008000,
+     size = size.normal)
+
+// Plot the bearish crossover
+plotchar(showCrossovers and bearishCross ? bearishPosition : na,
+     title = "Bearish Crossover",
+     char = "⬇",
+     location = location.absolute,
+     color = #D50000,
+     size = size.normal)
+
+// © james16684

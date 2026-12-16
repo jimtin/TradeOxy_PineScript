@@ -17,11 +17,11 @@ To follow along, create a new indicator in TradingView’s Pine Editor, replace 
 
 ## Episode 2 — Make your TradingView chart (more) useful
 
-[Read the tutorial on Medium by AppnologyJames](https://appnologyjames.medium.com/make-your-tradingview-chart-more-useful-visuals-with-pine-script-226b5da3b0c1)
+[Read the tutorial on Medium by AppnologyJames](https://appnologyjames.medium.com/make-your-tradingview-chart-more-useful-visuals-with-pine-script-226b5da3b0c1) · [Open the complete Pine Script v6 indicator](./Ep2_Add_Visuals/add-visuals-to-your-tradingview-indicator.pine) · [Episode 2 guide and Gists](./Ep2_Add_Visuals/README.md)
 
-Building on the Episode 1 indicator, this episode adds arrows that mark every SMA cross. A green up arrow appears when the shorter SMA crosses above the longer one, and a red down arrow when it crosses below. Each signal waits for the candle to close before it shows.
+Building on the Episode 1 indicator, this episode adds arrows that mark confirmed SMA crosses. A green up arrow appears when the orange SMA crosses above the blue one, and a red down arrow when it crosses below. Each signal waits for the candle to close before it shows.
 
-The arrows are spaced away from the candles using the 14-bar Average True Range (ATR), so they stay clear of the price action at any zoom level. Two new settings in **Settings → Inputs** control them:
+The 14-bar Average True Range (ATR) sets the gap between each arrow and the outermost edge of the candle or moving averages. Zooming changes the visible gap. You can adjust the markers in **Settings → Inputs**.
 
 - **Arrow Spacing** (default 0.5, minimum 0.1): multiplies the ATR to set how far each arrow sits from its candle.
 - **Show Crossovers** (on by default): switches the arrows on or off.
